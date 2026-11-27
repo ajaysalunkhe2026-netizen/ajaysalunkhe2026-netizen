@@ -1,46 +1,29 @@
 # Ajay Salunkhe
 
-Independent builder and researcher exploring **Post-Quantum Cryptography (PQC) migration**.
+**Independent lab and architecture review — not a product vendor.**
 
-I focus on practical engineering questions around cryptographic discovery, migration planning, TLS 1.3 hybrid key exchange, and the operational cost of adopting post-quantum cryptography.
+I work on practical post-quantum cryptography (PQC) migration questions from a systems and measurement perspective: what a stack supports, what it is configured to offer, what was actually selected, and what evidence can be reproduced.
 
-My working principle is simple: **separate what a specification says, what a calculation derives, and what a real system has measured.** I aim to make project scope, evidence, limitations, and unfinished work explicit.
+> **A label is not a measurement.** Capability ≠ configuration ≠ selected group.
 
-## Current focus
+## Focus areas
 
-- Cryptographic asset discovery and evidence-backed inventory.
-- PQC migration engineering and implementation constraints.
-- TLS 1.3 handshake behaviour, hybrid key shares, and resumption.
-- Measuring wire-size and operational changes against a named baseline.
-- Clear limits around static analysis, benchmark results, and production readiness.
+- **Track A — Key agreement:** TLS 1.3 hybrid key exchange, including X25519MLKEM768; selected-group evidence, handshake behavior, and wire-size effects.
+- **Track B — Certificates and signatures:** PKI transition planning, ML-DSA, certificate-chain and signature-size implications. Track A and Track B have separate clocks.
+- **Cryptographic inventory:** owners, explicit unknown rows, and clear records of where a scan did not run.
+- **Measurement boundaries:** distinguish measured results, specification-derived values, and examples; keep limitations visible.
 
-## Selected projects
+## Selected work
 
-### [SUSTUM PQC Checker](https://github.com/ajaysalunkhe2026-netizen/SUSTUM-PQC-Checker)
-An early-stage static-analysis lab prototype that identifies selected cryptography-related indicators in source code and dependency manifests, maps them to advisory information, and produces a CycloneDX-formatted JSON inventory candidate.
+- [PQC-PKI-Migration-Lab](https://github.com/ajaysalunkhe2026-netizen/PQC-PKI-Migration-Lab) — policy-based algorithm retirement and bounded local lab evidence.
+- [PQC migration architecture insights](https://www.ajaysalunkhe.com/insights) — practical notes on evidence, migration constraints, and system boundaries.
+- [Website and architecture notes](https://www.ajaysalunkhe.com) — independent PQC migration architecture.
 
-**Status:** Development prototype. Detection is heuristic and incomplete; it is not a complete cryptographic estate inventory, compliance certificate, or production security product.
+## Links
 
-The maintained development work is on the `stage2-4-browser-native-clean` branch. The repository's default `main` branch is an older implementation.
+- [Website](https://www.ajaysalunkhe.com)
+- [Insights](https://www.ajaysalunkhe.com/insights)
+- [LinkedIn — search profile](https://www.linkedin.com/search/results/people/?keywords=Ajay%20Salunkhe%20PQC)
+- [GitHub](https://github.com/ajaysalunkhe2026-netizen)
 
-### [PQC Migration — Actual Cost](https://github.com/ajaysalunkhe2026-netizen/Quantum-Inspired-Migration-Actual-Cost)
-A documentation-first lab defining how to measure PQC migration overhead against explicit baselines. It currently documents key-share size comparisons, TLS handshake and resumption considerations, measurement boundaries, and evidence requirements.
-
-**Status:** Research methodology and specification-derived calculations. No implementation benchmark, packet-capture result, latency result, or operational performance measurement is currently claimed.
-
-## Evidence and engineering principles
-
-- No synthetic results presented as real measurements.
-- No percentage savings or performance claims without a documented baseline and method.
-- Static indicators are not proof of runtime cryptographic use.
-- A successful test on one path does not establish universal compatibility.
-- Limitations and validation status belong alongside results.
-
-## Find me
-
-- Website: [ajaysalunkhe.com](https://www.ajaysalunkhe.com)
-- GitHub: [@ajaysalunkhe2026-netizen](https://github.com/ajaysalunkhe2026-netizen)
-
----
-
-*Independent work. Research in progress. Evidence over hype.*
+Lab view. Measure your own wire.
